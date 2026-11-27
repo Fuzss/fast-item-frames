@@ -1,11 +1,11 @@
 package fuzs.fastitemframes.common.world.level.block;
 
+import com.mojang.math.OctahedralGroup;
 import fuzs.fastitemframes.common.init.ModRegistry;
 import fuzs.fastitemframes.common.world.level.block.entity.ItemFrameBlockEntity;
 import fuzs.puzzleslib.common.api.block.v1.entity.TickingEntityBlock;
 import fuzs.puzzleslib.common.api.core.v1.ModLoaderEnvironment;
 import fuzs.puzzleslib.common.api.util.v1.CommonHelper;
-import fuzs.puzzleslib.common.api.util.v1.ShapesHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -44,6 +44,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
@@ -58,10 +59,19 @@ public class ItemFrameBlock extends BaseEntityBlock implements SimpleWaterlogged
     public static final BooleanProperty INVISIBLE = BooleanProperty.create("invisible");
     public static final BooleanProperty WAXED = BooleanProperty.create("waxed");
     public static final BooleanProperty DYED = BooleanProperty.create("dyed");
+    /**
+     * @deprecated use {@link Shapes#BLOCK_CENTER}
+     */
+    @Deprecated
+    private static final Vec3 BLOCK_CENTER = new Vec3(0.5, 0.5, 0.5);
     static final VoxelShape SHAPE = box(2.0, 0.0, 2.0, 14.0, 1.0, 14.0);
     static final VoxelShape MAP_SHAPE = box(0.0, 0.0, 0.0, 16.0, 1.0, 16.0);
-    static final Map<Direction, VoxelShape> SHAPES = ShapesHelper.rotate(SHAPE);
-    static final Map<Direction, VoxelShape> MAP_SHAPES = ShapesHelper.rotate(MAP_SHAPE);
+    static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateAll(SHAPE,
+            OctahedralGroup.BLOCK_ROT_X_90,
+            BLOCK_CENTER);
+    static final Map<Direction, VoxelShape> MAP_SHAPES = Shapes.rotateAll(MAP_SHAPE,
+            OctahedralGroup.BLOCK_ROT_X_90,
+            BLOCK_CENTER);
     public static final Map<Item, Block> BY_ITEM = new HashMap<>();
 
     private final Item item;
