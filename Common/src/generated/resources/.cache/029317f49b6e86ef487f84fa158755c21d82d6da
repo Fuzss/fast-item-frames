@@ -1,4 +1,4 @@
-// 26.3	2026-09-21T23:16:46.028122	Registries for reloadable
+// 26.4	2026-12-16T08:30:30.036472	fastitemframes-global/Registries for Reloadable (fastitemframes[1]): [fastitemframes]
 0ce6770dcb2e4e5066a4bba599dd44340d509c51 data/fastitemframes/advancement/recipes/misc/glow_item_frame_dyed.json
 3709d97c1378dd69f74a09c899308c5a975fc865 data/fastitemframes/advancement/recipes/misc/item_frame_dyed.json
 40764cd50fa89b32b9c59e6455356411c0aa15f1 data/fastitemframes/loot_table/blocks/glow_item_frame.json

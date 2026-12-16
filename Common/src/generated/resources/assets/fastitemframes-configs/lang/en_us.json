@@ -1,0 +1,19 @@
+{
+  "fastitemframes.configuration.convert_all_existing_item_frames": "Convert All Existing Item Frames",
+  "fastitemframes.configuration.convert_all_existing_item_frames.button": "Edit",
+  "fastitemframes.configuration.convert_all_existing_item_frames.tooltip": "§eTransform all vanilla item frame entities to blocks when loading chunks. Otherwise only newly placed item frames will be blocks.§r\n§6When disabled; individual item frame entities can be converted manually by breaking and replacing them.§r\n§eDefault Value: false§r",
+  "fastitemframes.configuration.disable_item_offset_when_invisible": "Disable Item Offset When Invisible",
+  "fastitemframes.configuration.disable_item_offset_when_invisible.button": "Edit",
+  "fastitemframes.configuration.disable_item_offset_when_invisible.tooltip": "§ePrevents items from rendering slightly closer to the attached block in invisible item frames.§r\n§6Allows for custom item textures (CIT) to look much better.§r\n§eDefault Value: false§r",
+  "fastitemframes.configuration.disable_name_tag_rendering": "Disable Name Tag Rendering",
+  "fastitemframes.configuration.disable_name_tag_rendering.button": "Edit",
+  "fastitemframes.configuration.disable_name_tag_rendering.tooltip": "§eHides the text label shown for names items.§r\n§6Default Value: false§r",
+  "fastitemframes.configuration.item_scale_when_invisible": "Item Scale When Invisible",
+  "fastitemframes.configuration.item_scale_when_invisible.button": "Edit",
+  "fastitemframes.configuration.item_scale_when_invisible.tooltip": "§ePick the scale of rendered items in invisible item frames.§r\n§6A scale value of 0.5 is equal to the default rendering of items in normal item frames.§r\n§eDefault Value: 0.75§r\n§6Value Range: 0.0 ~ 1.0§r",
+  "fastitemframes.configuration.section.fastitemframes.client.toml": "%s Client Settings",
+  "fastitemframes.configuration.section.fastitemframes.client.toml.title": "%s Client Configuration",
+  "fastitemframes.configuration.section.fastitemframes.server.toml": "%s Server Settings",
+  "fastitemframes.configuration.section.fastitemframes.server.toml.title": "%s Server Configuration",
+  "fastitemframes.configuration.title": "%s Configuration"
+}
