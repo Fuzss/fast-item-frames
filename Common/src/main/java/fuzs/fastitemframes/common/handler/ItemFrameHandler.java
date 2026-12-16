@@ -3,6 +3,7 @@ package fuzs.fastitemframes.common.handler;
 import fuzs.fastitemframes.common.FastItemFrames;
 import fuzs.fastitemframes.common.config.ServerConfig;
 import fuzs.fastitemframes.common.init.ModRegistry;
+import fuzs.fastitemframes.common.init.ModTags;
 import fuzs.fastitemframes.common.world.level.block.ItemFrameBlock;
 import fuzs.fastitemframes.common.world.level.block.entity.ItemFrameBlockEntity;
 import fuzs.puzzleslib.common.api.event.v1.core.EventResult;
@@ -35,7 +36,7 @@ import org.jspecify.annotations.Nullable;
 public class ItemFrameHandler {
 
     public static EventResult onBreakBlock(ServerLevel serverLevel, BlockPos blockPos, BlockState blockState, Player player, ItemStack itemInHand) {
-        if (blockState.is(ModRegistry.ITEM_FRAMES_BLOCK_TAG)
+        if (blockState.is(ModTags.Blocks.ITEM_FRAMES_BLOCK_TAG)
                 && serverLevel.getBlockEntity(blockPos) instanceof ItemFrameBlockEntity blockEntity) {
             if (!blockEntity.getItem().isEmpty()) {
                 blockEntity.dropItem(serverLevel, blockPos, blockState, !player.getAbilities().instabuild);
@@ -50,7 +51,7 @@ public class ItemFrameHandler {
     }
 
     public static void onEntityLoad(Entity entity, ServerLevel serverLevel, boolean isLoadedFromDisk, @Nullable EntitySpawnReason entitySpawnReason) {
-        if (entity.is(ModRegistry.ITEM_FRAMES_ENTITY_TYPE_TAG) && entity instanceof ItemFrame itemFrame) {
+        if (entity.is(ModTags.EntityTypes.ITEM_FRAMES_ENTITY_TYPE_TAG) && entity instanceof ItemFrame itemFrame) {
             if (!isLoadedFromDisk || FastItemFrames.CONFIG.get(ServerConfig.class).convertAllExistingItemFrames) {
                 serverLevel.getServer().schedule(new TickTask(serverLevel.getServer().getTickCount(), () -> {
                     Block block = ItemFrameBlock.BY_ITEM.get(itemFrame.getFrameItemStack().getItem());
@@ -112,7 +113,7 @@ public class ItemFrameHandler {
     }
 
     public static EventResultHolder<InteractionResult> onUseEntity(Player player, Level level, InteractionHand interactionHand, Entity entity, Vec3 hitVector) {
-        if (entity.is(ModRegistry.ITEM_FRAMES_ENTITY_TYPE_TAG) && entity instanceof ItemFrame itemFrame) {
+        if (entity.is(ModTags.EntityTypes.ITEM_FRAMES_ENTITY_TYPE_TAG) && entity instanceof ItemFrame itemFrame) {
             if (itemFrame.fixed) {
                 return EventResultHolder.pass();
             }
@@ -137,7 +138,7 @@ public class ItemFrameHandler {
                 }
             } else {
                 ItemStack itemInHand = player.getItemInHand(interactionHand);
-                if (!itemFrame.getItem().isEmpty() && itemInHand.is(ModRegistry.APPLIES_WAX_ITEM_TAG)) {
+                if (!itemFrame.getItem().isEmpty() && itemInHand.is(ModTags.Items.APPLIES_WAX_ITEM_TAG)) {
                     ModRegistry.WAXED_ITEM_FRAME_ATTACHMENT_TYPE.set(itemFrame, Unit.INSTANCE);
                     if (level instanceof ServerLevel serverLevel) {
                         serverLevel.levelEvent(null,
@@ -162,7 +163,7 @@ public class ItemFrameHandler {
     }
 
     public static EventResult onAttackEntity(Player player, Level level, InteractionHand interactionHand, Entity entity) {
-        if (entity.is(ModRegistry.ITEM_FRAMES_ENTITY_TYPE_TAG) && entity instanceof ItemFrame itemFrame) {
+        if (entity.is(ModTags.EntityTypes.ITEM_FRAMES_ENTITY_TYPE_TAG) && entity instanceof ItemFrame itemFrame) {
             if (level instanceof ServerLevel serverLevel && !itemFrame.fixed && !itemFrame.getItem().isEmpty()) {
                 itemFrame.setInvisible(false);
                 if (ModRegistry.WAXED_ITEM_FRAME_ATTACHMENT_TYPE.has(itemFrame)) {

@@ -4,6 +4,7 @@ import fuzs.fastitemframes.common.FastItemFrames;
 import fuzs.fastitemframes.common.client.renderer.blockentity.ItemFrameBlockRenderer;
 import fuzs.fastitemframes.common.config.ClientConfig;
 import fuzs.fastitemframes.common.init.ModRegistry;
+import fuzs.fastitemframes.common.init.ModTags;
 import fuzs.fastitemframes.common.world.level.block.entity.ItemFrameBlockEntity;
 import fuzs.puzzleslib.common.api.event.v1.core.EventResult;
 import net.minecraft.client.Minecraft;
@@ -27,7 +28,7 @@ public class ClientEventHandler {
 
     public static EventResult onAttackBlock(Player player, Level level, InteractionHand interactionHand, BlockPos pos, Direction direction) {
         if (level.isClientSide()) {
-            if (level.getBlockState(pos).is(ModRegistry.ITEM_FRAMES_BLOCK_TAG)) {
+            if (level.getBlockState(pos).is(ModTags.Blocks.ITEM_FRAMES_BLOCK_TAG)) {
                 if (level.getBlockEntity(pos) instanceof ItemFrameBlockEntity blockEntity) {
                     if (!blockEntity.getItem().isEmpty()) {
                         // make sure breaking is prevented on client as well to bypass visual glitch until server sends sync packet

@@ -1,6 +1,6 @@
 package fuzs.fastitemframes.common.data.tags;
 
-import fuzs.fastitemframes.common.init.ModRegistry;
+import fuzs.fastitemframes.common.init.ModTags;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagsProvider;
 import net.minecraft.core.HolderLookup;
@@ -18,6 +18,6 @@ public class ModItemTagsProvider extends AbstractTagsProvider<Item> {
     @Override
     public void addTags(HolderLookup.Provider registries) {
         this.tag(ItemTags.CAULDRON_CAN_REMOVE_DYE).add(ItemIds.ITEM_FRAME, ItemIds.GLOW_ITEM_FRAME);
-        this.tag(ModRegistry.APPLIES_WAX_ITEM_TAG).add(ItemIds.HONEYCOMB);
+        this.tag(ModTags.Items.APPLIES_WAX_ITEM_TAG).add(ItemIds.HONEYCOMB);
     }
 }

@@ -2,6 +2,7 @@ package fuzs.fastitemframes.common.world.level.block;
 
 import com.mojang.math.OctahedralGroup;
 import fuzs.fastitemframes.common.init.ModRegistry;
+import fuzs.fastitemframes.common.init.ModTags;
 import fuzs.fastitemframes.common.world.level.block.entity.ItemFrameBlockEntity;
 import fuzs.puzzleslib.common.api.block.v1.entity.TickingEntityBlock;
 import fuzs.puzzleslib.common.api.core.v1.ModLoaderEnvironment;
@@ -116,7 +117,7 @@ public class ItemFrameBlock extends BaseEntityBlock implements SimpleWaterlogged
                     return InteractionResult.SUCCESS;
                 }
             } else {
-                if (!blockEntity.getItem().isEmpty() && itemInHand.is(ModRegistry.APPLIES_WAX_ITEM_TAG)) {
+                if (!blockEntity.getItem().isEmpty() && itemInHand.is(ModTags.Items.APPLIES_WAX_ITEM_TAG)) {
                     if (level instanceof ServerLevel serverLevel) {
                         serverLevel.levelEvent(null, LevelEvent.PARTICLES_WAX_ON, blockPos, 0);
                         serverLevel.setBlock(blockPos, blockState.cycle(WAXED), Block.UPDATE_ALL);
@@ -226,7 +227,7 @@ public class ItemFrameBlock extends BaseEntityBlock implements SimpleWaterlogged
 
     @Override
     public FluidState getFluidState(BlockState blockState) {
-        return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
+        return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(blockState);
     }
 
     @Override

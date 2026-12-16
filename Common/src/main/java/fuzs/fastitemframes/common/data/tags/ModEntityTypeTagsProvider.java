@@ -1,6 +1,6 @@
 package fuzs.fastitemframes.common.data.tags;
 
-import fuzs.fastitemframes.common.init.ModRegistry;
+import fuzs.fastitemframes.common.init.ModTags;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagsProvider;
 import net.minecraft.core.HolderLookup;
@@ -16,6 +16,6 @@ public class ModEntityTypeTagsProvider extends AbstractTagsProvider<EntityType<?
 
     @Override
     public void addTags(HolderLookup.Provider registries) {
-        this.tag(ModRegistry.ITEM_FRAMES_ENTITY_TYPE_TAG).add(EntityTypeIds.ITEM_FRAME, EntityTypeIds.GLOW_ITEM_FRAME);
+        this.tag(ModTags.EntityTypes.ITEM_FRAMES_ENTITY_TYPE_TAG).add(EntityTypeIds.ITEM_FRAME, EntityTypeIds.GLOW_ITEM_FRAME);
     }
 }

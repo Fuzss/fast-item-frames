@@ -6,7 +6,7 @@ import fuzs.fastitemframes.common.init.ModRegistry;
 import fuzs.fastitemframes.common.world.level.block.entity.ItemFrameBlockEntity;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
 import fuzs.puzzleslib.common.api.client.core.v1.context.BlockColorsContext;
-import fuzs.puzzleslib.common.api.client.core.v1.context.BlockEntityRenderersContext;
+import fuzs.puzzleslib.common.api.client.core.v1.context.BuiltInClientContentContext;
 import fuzs.puzzleslib.common.api.client.event.v1.renderer.ExtractEntityRenderStateCallback;
 import fuzs.puzzleslib.common.api.event.v1.entity.player.PlayerInteractEvents;
 import net.minecraft.client.color.block.BlockTintSource;
@@ -49,8 +49,8 @@ public class FastItemFramesClient implements ClientModConstructor {
     }
 
     @Override
-    public void onRegisterBlockEntityRenderers(BlockEntityRenderersContext context) {
-        context.registerBlockEntityRenderer(ModRegistry.ITEM_FRAME_BLOCK_ENTITY.value(), ItemFrameBlockRenderer::new);
+    public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
+        context.registerBlockEntityRenderer(ModRegistry.ITEM_FRAME_BLOCK_ENTITY, ItemFrameBlockRenderer::new);
     }
 
     @Override
